@@ -46,6 +46,30 @@ function download(name,data,type){let a=document.createElement("a"),u=URL.create
 $("#backupBtn").onclick=()=>download("산업보안관리사_학습백업.json",JSON.stringify(state,null,2),"application/json");
 $("#restoreFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d.subjects||!d.questions)throw Error();if(confirm("현재 학습 데이터를 백업 파일 내용으로 바꿀까요?")){state=d;save();init();toast("백업을 복원했습니다.")}}catch{toast("백업 파일을 읽을 수 없습니다.")}e.target.value=""};
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installBtn").hidden=true}else toast("브라우저 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.")};
+async function loadQuestions() {
+  try {
+    const response = await fetch("./data/questions.json");
+
+    if (!response.ok) {
+      throw new Error("questions.json 읽기 실패");
+    }
+
+    const questions = await response.json();
+
+    if (questions.length > 0) {
+      state.questions = questions;
+
+      renderQuestionFilters();
+      renderAll();
+
+      console.log(
+        `${questions.length}개의 문제를 불러왔습니다.`
+      );
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
 async function registerSW(){if("serviceWorker"in navigator&&location.protocol.startsWith("http")){try{await navigator.serviceWorker.register("./sw.js")}catch(e){console.log("SW registration unavailable",e)}}}
 init(loadQuestions(););
 async function loadQuestions() {
