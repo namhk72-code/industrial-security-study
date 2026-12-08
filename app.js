@@ -19,7 +19,7 @@ const KEY="industrialSecurityStudy_v1";
 let state=load(),quizQueue=[],quizIndex=0,currentQuestion=null,answered=false;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function init(){state.subjects??=defaultSubjects;state.questions??=sampleQuestions;state.answers??={};state.logs??=[];state.memos??=[];state.examDate??="2027-05-15";$("#examDate").value=state.examDate;renderAll();registerSW()}
+function init(){state.subjects??=defaultSubjects;state.questions = questions;state.answers??={};state.logs??=[];state.memos??=[];state.examDate??="2027-05-15";$("#examDate").value=state.examDate;renderAll();registerSW()}
 function toast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderAll(){renderDashboard();renderSubjects();renderQuestionFilters();renderWrong();renderMemos()}
