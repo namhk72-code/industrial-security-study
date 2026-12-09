@@ -70,9 +70,4 @@ async function loadQuestions() {
     console.error(err);
   }
 }
-async function registerSW(){if("serviceWorker"in navigator&&location.protocol.startsWith("http")){try{await navigator.serviceWorker.register("./sw.js")}catch(e){console.log("SW registration unavailable",e)}}}
-init(loadQuestions(););
-async function loadQuestions() {
-  const res = await fetch('./data/questions.json');
-  state.questions = await res.json();
-}
+
