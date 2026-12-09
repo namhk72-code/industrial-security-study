@@ -66,5 +66,4 @@ async function loadQuestions() {
     console.error(err);
   }
 }
-}
 
