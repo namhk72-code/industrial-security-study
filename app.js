@@ -48,26 +48,23 @@ $("#restoreFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installBtn").hidden=true}else toast("브라우저 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.")};
 async function loadQuestions() {
   try {
-    const response = await fetch("./data/questions.json");
+    const response = await fetch('./data/questions.json');
 
     if (!response.ok) {
-      throw new Error("questions.json 읽기 실패");
+      throw new Error('questions.json 읽기 실패');
     }
 
     const questions = await response.json();
 
-    if (questions.length > 0) {
-      state.questions = questions;
+    state.questions = questions;
 
-      renderQuestionFilters();
-      renderAll();
+    renderQuestionFilters();
+    renderAll();
 
-      console.log(
-        `${questions.length}개의 문제를 불러왔습니다.`
-      );
-    }
+    console.log(`${questions.length}개의 문제를 불러왔습니다.`);
   } catch (err) {
     console.error(err);
   }
+}
 }
 
